@@ -5,8 +5,8 @@
 import mongoose from "mongoose";
 const likeSchema = new mongoose.Schema({
     _id: mongoose.Types.ObjectId,
-    postId: { type: mongoose.Types.ObjectId, require: true },
-    authorId: { type: mongoose.Types.ObjectId, require: true },
+    postId: { type: mongoose.Types.ObjectId, require: true, ref: "Post" },
+    authorId: { type: mongoose.Types.ObjectId, require: true, ref: "Author" },
 })
 
-export const Like = mongoose.model("LikeModel", likeSchema)
+export const Like = mongoose.model("Like", likeSchema)

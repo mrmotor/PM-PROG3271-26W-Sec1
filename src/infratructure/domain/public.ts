@@ -11,4 +11,4 @@ const publicSchema = new mongoose.Schema({
 
 })
 
-export const Public = mongoose.model("PublicModel", publicSchema);
+export const Public = mongoose.model("Public", publicSchema);

@@ -8,8 +8,8 @@ const postSchema = new mongoose.Schema({
     _id: mongoose.Types.ObjectId,
     title: { type: String, require: true },
     text: { type: String, require: true },
-    authorId: { type: mongoose.Types.ObjectId, require: true },
-    publicId: { type: mongoose.Types.ObjectId, require: true },
+    authorId: { type: mongoose.Types.ObjectId, require: true, ref: "Author" },
+    publicId: { type: mongoose.Types.ObjectId, require: true, ref: "Public" },
 })
 
-export const Post = mongoose.model("PostModel", postSchema)
+export const Post = mongoose.model("Post", postSchema)
