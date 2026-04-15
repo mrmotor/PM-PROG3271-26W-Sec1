@@ -1,9 +1,9 @@
-import mongoose from "mongoose";
 // Id
 // Title
 // Description
-const publicSchema = new mongoose.Schema({
-    _id: mongoose.Types.ObjectId,
+import { db } from "../db"
+
+const publicSchema = new db.Schema({
     title: { type: String, require: true },
     description: { type: String, require: true },
     // isAdmin: { type: Boolean, require: true },
@@ -11,4 +11,5 @@ const publicSchema = new mongoose.Schema({
 
 })
 
-export const Public = mongoose.model("Public", publicSchema);
+export const PublicModel = db.model("Public", publicSchema);
+

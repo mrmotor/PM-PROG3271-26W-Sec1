@@ -1,10 +1,10 @@
-const Post = require("../domain/post")
+import { Post } from "../models/postModel"
 
-exports.getPost = async (postId: 'UUID') => {
+const getPost = async (postId: 'UUID') => {
     return await Post.find({ postId })
 }
 
-exports.createPost = async (text: string, userId: 'UUID', publicId: 'UUID') => {
+const createPost = async (text: string, userId: 'UUID', publicId: 'UUID') => {
     return await Post.create({
         text,
         userId,
@@ -12,16 +12,18 @@ exports.createPost = async (text: string, userId: 'UUID', publicId: 'UUID') => {
     })
 }
 
-exports.updatePost = async (id: 'UUID', text: string) => {
+const updatePost = async (id: 'UUID', text: string) => {
     const post = await Post.findById(id)
     if (!post) throw new Error("Post not found");
     post.text = text;
     return await post.save();
 }
 
-exports.deletePost = async (id: 'UUID') => {
+const deletePost = async (id: 'UUID') => {
     const post = await Post.findById(id);
     // const user = await 
     if (!post) throw new Error('Post not found');
     await post.deleteOne();
 }
+
+export { getPost, createPost, updatePost, deletePost }

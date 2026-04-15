@@ -1,16 +1,18 @@
-import mongoose from "mongoose";
+// import mongoose from "mongoose";
 import "dotenv/config";
+
+const db = require("mongoose")
 
 const uri: string = process.env.MONGO_URI ?? "";
 
 const connectDB = async () => {
-    //   console.log(uri);
+    console.log(uri);
     try {
-        await mongoose.connect(uri);
+        await db.connect(uri);
         console.log("MongoDB connected");
     } catch (error) {
         console.error("MongoDB connection fail: ", error);
     }
 };
 
-module.exports = connectDB;
+export { db, connectDB }

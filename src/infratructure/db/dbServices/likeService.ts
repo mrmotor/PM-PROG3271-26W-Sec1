@@ -1,6 +1,6 @@
-const Like = require('../domain/like');
+import { Like } from '../models/likeModel';
 
-exports.getLike = async (userId: 'UUID', postId: 'UUID') => {
+const getLike = async (userId: 'UUID', postId: 'UUID') => {
     const existing = await Like.findOne({ userId, postId });
     if (existing) {
         return true;
@@ -8,7 +8,7 @@ exports.getLike = async (userId: 'UUID', postId: 'UUID') => {
     return false;
 }
 
-exports.toggleLike = async (userId: 'UUID', postId: 'UUID') => {
+const toggleLike = async (userId: 'UUID', postId: 'UUID') => {
     const existing = await Like.findOne({ userId, postId });
     if (existing) {
         await existing.deleteOne();
