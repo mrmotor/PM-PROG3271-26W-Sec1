@@ -1,19 +1,21 @@
-import { Like } from '../models/likeModel';
+import { LikeModel } from '../models/likeModel';
 
-const getLike = async (userId: 'UUID', postId: 'UUID') => {
-    const existing = await Like.findOne({ userId, postId });
+const getLike = async (userId: string, postId: string) => {
+    const existing = await LikeModel.findOne({ userId, postId });
     if (existing) {
         return true;
     }
     return false;
 }
 
-const toggleLike = async (userId: 'UUID', postId: 'UUID') => {
-    const existing = await Like.findOne({ userId, postId });
+const toggleLike = async (userId: string, postId: string) => {
+    const existing = await LikeModel.findOne({ userId, postId });
     if (existing) {
         await existing.deleteOne();
         return { liked: false };
     }
-    await Like.create({ userId, postId });
+    await LikeModel.create({ userId, postId });
     return { liked: true };
 };
+
+export default { getLike, toggleLike }

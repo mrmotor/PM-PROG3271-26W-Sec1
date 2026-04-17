@@ -2,8 +2,7 @@ import { Request, Response, NextFunction, Router } from "express"
 import { compare } from "bcrypt";
 import jwt from "jsonwebtoken";
 import { authenticateToken, getAccessToken, getRefreshToken } from "../tokenMiddlware";
-import { getUser, getUserByLogin, getAllUsers, createUser, deleteUser, updateUser } from "../../infratructure/dbServices/userService"
-
+import userController from "../../controller/userController";
 
 const router = Router();
 
@@ -11,7 +10,7 @@ let refreshTokenDb: string[] = []
 
 router.post("/login", (request: Request, response: Response, next: NextFunction) => {
     try {
-        const user: any = getUserByLogin(request.body.password);
+        const user: any = userController.getUserByLogin(request.body.login);
         if (!user) { throw new Error("User not found.") }
         const validPassword = compare(request.body.password, user.password);
         if (!validPassword) {

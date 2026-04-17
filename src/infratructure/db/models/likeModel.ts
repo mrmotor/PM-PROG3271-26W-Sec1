@@ -10,4 +10,4 @@ const likeSchema = new db.Schema({
     userId: { type: db.Types.ObjectId, require: true },
 })
 
-export const Like = db.model("Like", likeSchema)
+export const LikeModel = db.model("Like", likeSchema)

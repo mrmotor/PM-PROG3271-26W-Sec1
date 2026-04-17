@@ -10,7 +10,7 @@ server.use(express.json());
 // // });
 // server.use(require("./middleware/rateLimit"));
 
-server.use("/public", require("./routes/publicRoute"));
+server.use("/public", require("./routes/forum/publicRoute"));
 // server.use("/api/comment", require("./routes/comment.routes"));
 // server.use("/api/auth", require("./routes/auth.routes"));
 // server.use("/api/upload", require("./routes/upload.routes"));

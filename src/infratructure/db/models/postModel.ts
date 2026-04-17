@@ -13,4 +13,4 @@ const postSchema = new db.Schema({
     publicId: { type: db.Types.ObjectId, require: true },
 })
 
-export const Post = db.model("Post", postSchema)
+export const PostModel = db.model("Post", postSchema)

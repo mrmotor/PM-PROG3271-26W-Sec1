@@ -1,34 +1,38 @@
 import { CommentModel } from "../models/commentModel"
 // Comment.
 
-exports.getPostComments = async (postId: 'UUID') => {
-    return await CommentModel.find({ postId })
+const getPostComments = async (postId: string) => {
+    return await CommentModel.find({ postId: postId })
 }
 
-exports.getComment = async (id: 'UUID') => {
-    const comment = await CommentModel.findById(id)
+const getComment = async (commentId: string) => {
+    const comment = await CommentModel.findById(commentId)
     if (!comment) throw new Error("Comment not found");
     return comment;
 }
 
-exports.createComment = async (postId: 'UUID', text: string, userId: 'UUID') => {
+const createComment = async (postId: string, text: string, userId: string) => {
+    const created = new Date()
     return await CommentModel.create({
-        postId,
+        created,
         text,
-        userId
+        userId,
+        postId,
     })
 }
 
-exports.updateComment = async (id: 'UUID', text: string) => {
+const updateComment = async (id: string, text: string) => {
     const comment = await CommentModel.findById(id)
     if (!comment) throw new Error("Comment not found");
     comment.text = text;
     return await comment.save();
 }
 
-exports.deleteComment = async (id: 'UUID', userId: 'UUID') => {
-    const comment = await CommentModel.findById(id);
-    // const user = await 
-    if (!comment) throw new Error('Comment not found');
-    await comment.deleteOne();
-}
+// const deleteComment = async (id: string, userId: string) => {
+//     const comment = await CommentModel.findById(id);
+//     // const user = await 
+//     if (!comment) throw new Error('Comment not found');
+//     await comment.deleteOne();
+// }
+
+export default { getComment, getPostComments, createComment, updateComment }

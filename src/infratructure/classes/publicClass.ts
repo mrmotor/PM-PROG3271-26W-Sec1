@@ -1,8 +1,4 @@
 export class Public {
-    title: string;
-    description: string;
-    constructor(title: string, description: string) {
-        this.title = title;
-        this.description = description;
-    }
+    title?: string;
+    description?: string;
 }

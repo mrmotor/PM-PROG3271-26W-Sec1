@@ -3,7 +3,7 @@ import { PublicModel } from "../models/publicModel"
 
 // var mongoose = new Mongoose();
 
-const getPublic = async (publicId: 'UUID') => {
+const getPublic = async (publicId: string) => {
     return await PublicModel.findById(publicId);
 }
 
@@ -18,7 +18,7 @@ const createPublic = async (title: string, description: string) => {
     })
 }
 
-const updatePublic = async (id: 'UUID', title: string, description: string) => {
+const updatePublic = async (id: string, title: string, description: string) => {
     const publicRecord = await PublicModel.findById(id)
     if (!publicRecord) throw new Error("Public not found");
     publicRecord.title = title;
@@ -26,11 +26,11 @@ const updatePublic = async (id: 'UUID', title: string, description: string) => {
     return await publicRecord.save();
 }
 
-const deletePublic = async (id: 'UUID') => {
+const deletePublic = async (id: string) => {
     const publicRecord = await PublicModel.findById(id);
     // const user = await 
     if (!publicRecord) throw new Error('Public not found');
     await publicRecord.deleteOne();
 }
 
-export { getPublic, getAllPublics, createPublic, updatePublic, deletePublic }
+export default { getPublic, getAllPublics, createPublic, updatePublic, deletePublic }

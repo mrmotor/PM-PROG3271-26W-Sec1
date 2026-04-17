@@ -7,7 +7,7 @@ const getUser = async (userId: string) => {
     return await userService.getUser(userId);
 }
 
-const getAllUsers = async (userId: string) => {
+const getAllUsers = async () => {
     return await userService.getAllUsers();
 }
 
@@ -17,8 +17,8 @@ const getUserByLogin = async (login: string) => {
 
 const createUser = async (login: string, password: string, isAdmin: boolean) => {
     try {
-        if (login.length > 20) throw new Error("Login too long");
-        if (password.length < 8) throw new Error("Password too short");
+        if (login.length < 5 || login.length > 20) throw new Error("Login is too short or too long");
+        if (password.length < 8 || password.length > 64) throw new Error("Password is too short or too long");
         const hashedPassword = await hash(password, saltRounds);
         return await userService.createUser(login, hashedPassword, isAdmin);
     } catch (error) {
@@ -26,12 +26,18 @@ const createUser = async (login: string, password: string, isAdmin: boolean) => 
     }
 }
 
-const updateUser = async (userId: string) => {
-    return await userService.getUser(userId);
+const updateUser = async (
+    userId: string,
+    login?: string,
+    password?: string,
+    isAdmin?: boolean,
+    lastPostAt?: Date,
+    lastCommentAt?: Date) => {
+    return await userService.updateUser(userId, login, password, isAdmin, lastPostAt, lastCommentAt);
 }
 
 const deleteUser = async (userId: string) => {
-    return await userService.getUser(userId);
+    return await userService.deleteUser(userId);
 }
 
 
