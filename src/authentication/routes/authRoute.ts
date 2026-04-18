@@ -8,42 +8,46 @@ const router = Router();
 
 let refreshTokenDb: string[] = []
 
-router.post("/login", (request: Request, response: Response, next: NextFunction) => {
+router.post("/login", async (request: any, response: any, next: any) => {
     try {
-        const user: any = userController.getUserByLogin(request.body.login);
+        const user: any = await userController.getUserByLogin(request.body.login);
+        console.log(user);
+        console.log(request.body);
         if (!user) { throw new Error("User not found.") }
-        const validPassword = compare(request.body.password, user.password);
+        console.log(user);
+        const validPassword = await compare(request.body.password, user.password);
         if (!validPassword) {
             throw new Error("Invalid password.")
         }
         const token = getAccessToken(user._id, user.login, user.isAdmin);
         const refreshToken = getRefreshToken(user._id, user.login, user.isAdmin);
         refreshTokenDb.push(refreshToken);
-        response.json({
+        console.log(refreshTokenDb);
+        return response.status(200).json({
             refreshToken, token
         })
-        console.log(refreshTokenDb);
     } catch (error) {
-        response.status(500).json({ message: "Login error" })
         console.log(`Login error:${error}`);
+        return response.status(400).json({ message: (error as Error).message });
     }
 })
 
-router.post("/checkaccess", authenticateToken, async (request: Request, response: Response) => {
+router.post("/checkaccess", authenticateToken, async (request: any, response: any) => {
     try {
-        const user: any = request.body.user;
+        // console.log(request);
+        const user: any = request.user;
         console.log("Post /checkaccess: ", request.body, user);
-        response.status(200).json({
+        return response.status(200).json({
             message: "Valid user access.",
             user
         })
     } catch (error) {
-        response.status(500).json({ message: "Access check error" })
         console.log(`Access check error:${error}`);
+        return response.status(500).json({ message: "Access check error" })
     }
 })
 
-router.post("/token", (request: Request, response: Response, next: NextFunction) => {
+router.post("/token", async (request: Request, response: Response, next: NextFunction) => {
     try {
         const refreshToken = request.body.refreshToken;
         if (!refreshToken) {
@@ -52,22 +56,22 @@ router.post("/token", (request: Request, response: Response, next: NextFunction)
         if (!refreshTokenDb.includes(refreshToken)) {
             return response.status(403)
         }
-        jwt.verify(refreshToken, "123Qwerty", (err: any, user: any) => {
+        await jwt.verify(refreshToken, "123Qwerty", (err: any, user: any) => {
             if (err) {
                 return response.status(403)
             }
             const newToken = getAccessToken(user._id, user.login, user.isAdmin);
-            response.status(200).json({ token: newToken })
+            return response.status(200).json({ token: newToken })
         })
     } catch (error) {
-        response.status(500).json({ message: "Token request error" })
         console.log(`Token request error:${error}`);
+        return response.status(500).json({ message: "Token request error" })
     }
 })
 
 router.post("/logout", authenticateToken, (request: Request, response: Response, next: NextFunction) => {
     refreshTokenDb = refreshTokenDb.filter((token: any) => { token !== request.body.token })
-    response.status(204)
+    return response.status(204)
 })
 
 export = router

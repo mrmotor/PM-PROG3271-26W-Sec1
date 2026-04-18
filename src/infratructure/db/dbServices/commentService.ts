@@ -2,7 +2,7 @@ import { CommentModel } from "../models/commentModel"
 // Comment.
 
 const getPostComments = async (postId: string) => {
-    return await CommentModel.find({ postId: postId })
+    return await CommentModel.find(postId)
 }
 
 const getComment = async (commentId: string) => {

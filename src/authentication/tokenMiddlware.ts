@@ -1,11 +1,11 @@
 import jwt from "jsonwebtoken"
 
-const getAccessToken = (_id: 'UUID', login: string, isAdmin: boolean) => {
-    return jwt.sign({ _id: 'UUID', login: login, isAdmin: isAdmin }, "123Qwerty", { expiresIn: "20m" });
+const getAccessToken = (_id: string, login: string, isAdmin: boolean) => {
+    return jwt.sign({ _id: _id, login: login, isAdmin: isAdmin }, "123Qwerty", { expiresIn: "6h" });
 }
 
-const getRefreshToken = (_id: 'UUID', login: string, isAdmin: boolean) => {
-    return jwt.sign({ _id: 'UUID', login: login, isAdmin: isAdmin }, "123Qwerty", { expiresIn: "6h" })
+const getRefreshToken = (_id: string, login: string, isAdmin: boolean) => {
+    return jwt.sign({ _id: _id, login: login, isAdmin: isAdmin }, "123Qwerty", { expiresIn: "6h" })
 }
 
 const authenticateToken = (request: any, response: any, next: any) => {
@@ -18,11 +18,23 @@ const authenticateToken = (request: any, response: any, next: any) => {
 
     jwt.verify(token, "123Qwerty", (err: any, user: any) => {
         if (err) {
-            response.sendStatus(403);
+            return response.sendStatus(403);
         }
         request.user = user;
         next();
     })
 }
 
-export { getAccessToken, getRefreshToken, authenticateToken }
+const isAdmin = (request: any, response: any, next: any) => {
+    console.log(request.user);
+
+    if (!request.user?.isAdmin) {
+        return response.status(403).json({ message: "Access denied" });
+    }
+
+    next();
+};
+
+
+
+export { getAccessToken, getRefreshToken, authenticateToken, isAdmin }

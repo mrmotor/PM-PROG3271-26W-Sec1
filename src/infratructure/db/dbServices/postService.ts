@@ -1,7 +1,7 @@
 import { PostModel } from "../models/postModel"
 
-const getPost = async (postId: string) => {
-    return await PostModel.findOne({ postId })
+const getPost = async (_id: string) => {
+    return await PostModel.findOne({ _id: _id })
 }
 
 const getPostsByUser = async (userId: string) => {

@@ -1,7 +1,7 @@
 import { LikeModel } from '../models/likeModel';
 
 const getLike = async (userId: string, postId: string) => {
-    const existing = await LikeModel.findOne({ userId, postId });
+    const existing = await LikeModel.findOne({ userId: userId, postId: postId });
     if (existing) {
         return true;
     }

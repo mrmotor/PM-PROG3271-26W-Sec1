@@ -18,8 +18,9 @@ const createPost = async (
 ) => {
     let user = await userService.getUser(userId);
     const created = new Date();
-    const timeDelta = created.getTime() - user.lastCommentAt.getTime();
-    if (timeDelta < 60000) throw new Error("Too many posts, please wait for a minute")
+    const last = user.lastPostAt ?? new Date(0);
+    const timeDelta = created.getTime() - last.getTime();
+    // if (timeDelta < 60000) throw new Error("Too many posts, please wait for a minute")
     if (title.length < 5 || title.length > 128) throw new Error("Title is too short or too long");
     if (text.length > 5000) throw new Error("Text is too long");
     user.lastPostAt = created;
@@ -37,9 +38,10 @@ const updatePost = async (
     title: string,
     text: string,
     userId: string,
+    isAdmin: boolean
 ) => {
     let post = await postService.getPost(postId);
-    if (post.userId !== userId) throw new Error("Only admins can update posts of other users.")
+    if (!(post.userId === userId || isAdmin)) throw new Error("Only admins can update posts of other users.")
     const timeDelta = new Date().getTime() - post.created.getTime();
     if (timeDelta > 900000) throw new Error("You can't modify posts older 15 minutes")
     if (title.length < 5 || title.length > 128) throw new Error("Title is too short or too long");
@@ -50,9 +52,9 @@ const updatePost = async (
         title,
         text,);
 }
-const deletePost = async (postId: string, userId: string) => {
+const deletePost = async (postId: string, userId: string, isAdmin: boolean) => {
     const post = await postService.getPost(postId);
-    if (post.userId !== userId) throw new Error("Only admins can delete posts of other users.")
+    if (!(post.userId === userId || isAdmin)) throw new Error("Only admins can delete posts of other users.")
     return await postService.deletePost(postId);
 }
 

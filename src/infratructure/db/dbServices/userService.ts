@@ -1,7 +1,7 @@
 import { UserModel } from "../models/userModel"
 
 const getUser = async (userId: string) => {
-    return await UserModel.findById({ userId })
+    return await UserModel.findById(userId)
 }
 
 const getAllUsers = async () => {
@@ -9,7 +9,7 @@ const getAllUsers = async () => {
 }
 
 const getUserByLogin = async (login: string) => {
-    return await UserModel.findOne({ login })
+    return await UserModel.findOne({ login: login })
 }
 
 
