@@ -1,19 +1,36 @@
-import { error } from "node:console";
 import userService from "../infratructure/db/dbServices/userService"
 import { hash } from "bcrypt";
 
 const saltRounds = 10;
 
 const getUser = async (userId: string) => {
-    return await userService.getUser(userId);
+    try {
+        return await userService.getUser(userId);
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const getAllUsers = async () => {
-    return await userService.getAllUsers();
+    try {
+        return await userService.getAllUsers();
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const getUserByLogin = async (login: string) => {
-    return await userService.getUserByLogin(login);
+    try {
+        return await userService.getUserByLogin(login);
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const createUser = async (login: string, password: string, isAdmin: boolean) => {
@@ -25,7 +42,7 @@ const createUser = async (login: string, password: string, isAdmin: boolean) => 
         const hashedPassword = await hash(password, saltRounds);
         return await userService.createUser(login, hashedPassword, isAdmin);
     } catch (error) {
-        console.error("Internal error: ", error)
+        console.log(error);
         throw error;
     }
 }
@@ -37,11 +54,23 @@ const updateUser = async (
     isAdmin?: boolean,
     lastPostAt?: Date,
     lastCommentAt?: Date) => {
-    return await userService.updateUser(userId, login, password, isAdmin, lastPostAt, lastCommentAt);
+    try {
+        return await userService.updateUser(userId, login, password, isAdmin, lastPostAt, lastCommentAt);
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const deleteUser = async (userId: string) => {
-    return await userService.deleteUser(userId);
+    try {
+        return await userService.deleteUser(userId);
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 

@@ -3,20 +3,17 @@ import { authenticateToken, isAdmin } from "../../authentication/tokenMiddlware"
 import publicController from "../../controller/publicController"
 const router = Router()
 
-router.get("/all", authenticateToken, async (request: Request, response: Response) => {
+router.get("/all", authenticateToken, async (request: Request, response: Response, next: any) => {
     try {
         const result = await publicController.getAllPublics();
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't retrive publisc list",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
 
-router.get("/", authenticateToken, async (request: Request, response: Response) => {
+router.get("/", authenticateToken, async (request: Request, response: Response, next: any) => {
     try {
         const _id = request.body._id;
         if (!_id) {
@@ -26,15 +23,12 @@ router.get("/", authenticateToken, async (request: Request, response: Response) 
         if (!result || result === null) { return response.sendStatus(404) }
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't get public",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
 
-router.post("/", authenticateToken, async (request: Request, response: Response) => {
+router.post("/", authenticateToken, async (request: Request, response: Response, next: any) => {
     try {
         const title = request.body.title;
         const description = request.body.description;
@@ -43,11 +37,8 @@ router.post("/", authenticateToken, async (request: Request, response: Response)
         const result = await publicController.createPublic(title, description);
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't create public",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
 // router.put("/", authenticateToken, async (request: Request, response: Response) => {

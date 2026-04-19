@@ -1,15 +1,33 @@
 import publicService from "../infratructure/db/dbServices/publicService"
 
 const getPublic = async (publicId: string) => {
-    return await publicService.getPublic(publicId);
+    try {
+        return await publicService.getPublic(publicId);
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const getAllPublics = async () => {
-    return await publicService.getAllPublics();
+    try {
+        return await publicService.getAllPublics();
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const createPublic = async (title: string, description: string) => {
-    return await publicService.createPublic(title, description);
+    try {
+        return await publicService.createPublic(title, description);
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 

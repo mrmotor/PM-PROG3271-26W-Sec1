@@ -1,24 +1,48 @@
 import { UserModel } from "../models/userModel"
 
 const getUser = async (userId: string) => {
-    return await UserModel.findById(userId)
+    try {
+        return await UserModel.findById(userId)
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const getAllUsers = async () => {
-    return await UserModel.find()
+    try {
+        return await UserModel.find()
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const getUserByLogin = async (login: string) => {
-    return await UserModel.findOne({ login: login })
+    try {
+        return await UserModel.findOne({ login: login })
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 
 const createUser = async (login: string, password: string, isAdmin: boolean) => {
-    return await UserModel.create({
-        login,
-        password,
-        isAdmin
-    })
+    try {
+        return await UserModel.create({
+            login,
+            password,
+            isAdmin
+        })
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const updateUser = async (
@@ -28,21 +52,33 @@ const updateUser = async (
     isAdmin?: boolean,
     lastPostAt?: Date,
     lastCommentAt?: Date) => {
-    const user = await UserModel.findById(userId)
-    if (!user) throw new Error("User not found");
-    user.login = login;
-    user.password = password;
-    user.isAdmin = isAdmin;
-    user.lastPostAt = lastPostAt;
-    user.lastCommentAt = lastCommentAt;
-    return await user.save();
+    try {
+        const user = await UserModel.findById(userId)
+        if (!user) throw new Error("User not found");
+        user.login = login;
+        user.password = password;
+        user.isAdmin = isAdmin;
+        user.lastPostAt = lastPostAt;
+        user.lastCommentAt = lastCommentAt;
+        return await user.save();
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const deleteUser = async (userId: string) => {
-    const user = await UserModel.findById(userId);
-    // const user = await 
-    if (!user) throw new Error('User not found');
-    await user.deleteOne();
+    try {
+        const user = await UserModel.findById(userId);
+        // const user = await 
+        if (!user) throw new Error('User not found');
+        await user.deleteOne();
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 export default { getUser, getAllUsers, getUserByLogin, createUser, updateUser, deleteUser }

@@ -5,7 +5,7 @@ import { authenticateToken, isAdmin } from "../../authentication/tokenMiddlware"
 // getPost, getPostsByUser, getPostsByPublic, createPost, updatePost, deletePost
 const router = Router()
 
-router.get("/", authenticateToken, async (request: Request, response: Response) => {
+router.get("/", authenticateToken, async (request: Request, response: Response, next: any) => {
     try {
         const _id = request.body._id;
         if (!_id) {
@@ -15,15 +15,12 @@ router.get("/", authenticateToken, async (request: Request, response: Response) 
         if (!result) return response.status(404).json({ message: "Post not found" })
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't retrive post",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
 
-router.get("/byUser", authenticateToken, async (request: Request, response: Response) => {
+router.get("/byUser", authenticateToken, async (request: Request, response: Response, next: any) => {
     try {
         const _id = request.body._id;
         if (!_id) {
@@ -33,15 +30,12 @@ router.get("/byUser", authenticateToken, async (request: Request, response: Resp
         if (!result) { return response.sendStatus(404) }
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't get post",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
 
-router.get("/byPublic", authenticateToken, async (request: Request, response: Response) => {
+router.get("/byPublic", authenticateToken, async (request: Request, response: Response, next: any) => {
     try {
         const _id = request.body._id;
         if (!_id) {
@@ -51,15 +45,12 @@ router.get("/byPublic", authenticateToken, async (request: Request, response: Re
         if (!result) { return response.sendStatus(404) }
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't get post",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
 
-router.post("/", authenticateToken, async (request: any, response: any) => {
+router.post("/", authenticateToken, async (request: any, response: any, next: any) => {
     try {
         const title = request.body.title;
         const text = request.body.text;
@@ -70,14 +61,11 @@ router.post("/", authenticateToken, async (request: any, response: any) => {
         const result = await postController.createPost(title, text, userId, publicId);
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't create post",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
-router.put("/", authenticateToken, async (request: any, response: any) => {
+router.put("/", authenticateToken, async (request: any, response: any, next: any) => {
     try {
         const postId = request.body._id;
         const title = request.body.title;
@@ -93,15 +81,12 @@ router.put("/", authenticateToken, async (request: any, response: any) => {
         }
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't update post",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
 
-router.delete("/", authenticateToken, async (request: any, response: any) => {
+router.delete("/", authenticateToken, async (request: any, response: any, next: any) => {
     try {
         const postId = request.body._id;
         const userId = request.user._id;
@@ -112,11 +97,8 @@ router.delete("/", authenticateToken, async (request: any, response: any) => {
         await postController.deletePost(postId, userId, isAdmin);
         return response.status(200).json({ _id: postId, message: "Post removed successfully" });
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't delete post",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
 

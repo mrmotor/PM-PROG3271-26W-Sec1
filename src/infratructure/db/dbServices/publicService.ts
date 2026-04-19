@@ -4,33 +4,63 @@ import { PublicModel } from "../models/publicModel"
 // var mongoose = new Mongoose();
 
 const getPublic = async (publicId: string) => {
-    return await PublicModel.findById(publicId);
+    try {
+        return await PublicModel.findById(publicId);
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const getAllPublics = async () => {
-    return await PublicModel.find()
+    try {
+        return await PublicModel.find()
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const createPublic = async (title: string, description: string) => {
-    return await PublicModel.create({
-        title,
-        description,
-    })
+    try {
+        return await PublicModel.create({
+            title,
+            description,
+        })
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const updatePublic = async (id: string, title: string, description: string) => {
-    const publicRecord = await PublicModel.findById(id)
-    if (!publicRecord) throw new Error("Public not found");
-    publicRecord.title = title;
-    publicRecord.description = description;
-    return await publicRecord.save();
+    try {
+        const publicRecord = await PublicModel.findById(id)
+        if (!publicRecord) throw new Error("Public not found");
+        publicRecord.title = title;
+        publicRecord.description = description;
+        return await publicRecord.save();
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 const deletePublic = async (id: string) => {
-    const publicRecord = await PublicModel.findById(id);
-    // const user = await 
-    if (!publicRecord) throw new Error('Public not found');
-    await publicRecord.deleteOne();
+    try {
+        const publicRecord = await PublicModel.findById(id);
+        // const user = await 
+        if (!publicRecord) throw new Error('Public not found');
+        await publicRecord.deleteOne();
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
 }
 
 export default { getPublic, getAllPublics, createPublic, updatePublic, deletePublic }

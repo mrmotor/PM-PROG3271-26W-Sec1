@@ -5,9 +5,9 @@ import { authenticateToken } from "../../authentication/tokenMiddlware"
 
 const router = Router()
 
-router.get("/", authenticateToken, async (request: any, response: any) => {
+router.get("/", authenticateToken, async (request: any, response: any, next: any) => {
     try {
-        const postId = request.body._id;
+        const postId = request.body.postId;
         const userId = request.user._id;
         if (!postId) {
             return response.status(415).json({ message: "Bad request format" });
@@ -16,17 +16,14 @@ router.get("/", authenticateToken, async (request: any, response: any) => {
         if (!result) { return response.sendStatus(404) }
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't get like",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
 
-router.post("/", authenticateToken, async (request: any, response: any) => {
+router.post("/", authenticateToken, async (request: any, response: any, next: any) => {
     try {
-        const postId = request.body._id;
+        const postId = request.body.postId;
         const userId = request.user._id;
         if (!postId) {
             return response.status(415).json({ message: "Bad request format" });
@@ -35,10 +32,9 @@ router.post("/", authenticateToken, async (request: any, response: any) => {
         if (!result) { return response.sendStatus(404) }
         return response.status(200).json(result);
     } catch (error) {
-        console.error("Internal error: ", error)
-        return response.status(500).json({
-            message: "Can't toggle like",
-            error: JSON.stringify(error)
-        })
+        console.log(error);
+        next(error);
     }
 })
+
+export = router
