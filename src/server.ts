@@ -10,6 +10,7 @@ server.use("/user", require("./routes/forum/userRoute"));
 server.use("/post", require("./routes/forum/postRoute"));
 server.use("/like", require("./routes/forum/likeRoute"));
 server.use("/comment", require("./routes/forum/commentRoute"));
+server.use("/stats", require("./routes/forum/statsRoute"));
 
 server.use(errorHandler);
 

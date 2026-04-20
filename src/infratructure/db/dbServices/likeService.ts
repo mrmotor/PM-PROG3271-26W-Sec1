@@ -1,5 +1,26 @@
 import { LikeModel } from '../models/likeModel';
 
+const getCount = async () => {
+    try {
+        return await LikeModel.estimatedDocumentCount()
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+const getCountByUser = async (userId: string) => {
+    try {
+        return await LikeModel.countDocuments({ userId: userId })
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+
 const getLike = async (userId: string, postId: string) => {
     try {
         const existing = await LikeModel.findOne({ userId: userId, postId: postId });
@@ -30,4 +51,4 @@ const toggleLike = async (userId: string, postId: string) => {
     }
 };
 
-export default { getLike, toggleLike }
+export default { getLike, toggleLike, getCount, getCountByUser }

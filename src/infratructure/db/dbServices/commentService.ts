@@ -1,6 +1,27 @@
 import { CommentModel } from "../models/commentModel"
 // Comment.
 
+const getCount = async () => {
+    try {
+        return await CommentModel.estimatedDocumentCount()
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+const getCountByUser = async (userId: string) => {
+    try {
+        return await CommentModel.countDocuments({ userId: userId })
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+
 const getPostComments = async (postId: string) => {
     try {
         return await CommentModel.find({ postId: postId })
@@ -59,4 +80,4 @@ const updateComment = async (id: string, text: string) => {
 //     await comment.deleteOne();
 // }
 
-export default { getComment, getPostComments, createComment, updateComment }
+export default { getComment, getPostComments, createComment, updateComment, getCount, getCountByUser }

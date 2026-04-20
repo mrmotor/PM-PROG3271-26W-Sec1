@@ -1,5 +1,26 @@
 import { PostModel } from "../models/postModel"
 
+const getCount = async () => {
+    try {
+        return await PostModel.estimatedDocumentCount()
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+const getCountByUser = async (userId: string) => {
+    try {
+        return await PostModel.countDocuments({ userId: userId })
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+
 const getPost = async (_id: string) => {
     try {
         return await PostModel.findOne({ _id: _id })
@@ -73,4 +94,4 @@ const deletePost = async (id: string) => {
     }
 }
 
-export default { getPost, getPostsByUser, getPostsByPublic, createPost, updatePost, deletePost }
+export default { getPost, getPostsByUser, getPostsByPublic, createPost, updatePost, deletePost, getCount, getCountByUser }

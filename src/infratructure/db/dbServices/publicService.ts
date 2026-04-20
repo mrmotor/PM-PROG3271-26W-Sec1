@@ -3,6 +3,17 @@ import { PublicModel } from "../models/publicModel"
 
 // var mongoose = new Mongoose();
 
+const getCount = async () => {
+    try {
+        return await PublicModel.estimatedDocumentCount()
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+
 const getPublic = async (publicId: string) => {
     try {
         return await PublicModel.findById(publicId);
@@ -63,4 +74,4 @@ const deletePublic = async (id: string) => {
     }
 }
 
-export default { getPublic, getAllPublics, createPublic, updatePublic, deletePublic }
+export default { getPublic, getAllPublics, createPublic, updatePublic, deletePublic, getCount }

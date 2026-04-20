@@ -1,5 +1,15 @@
 import { UserModel } from "../models/userModel"
 
+const getCount = async () => {
+    try {
+        return await UserModel.estimatedDocumentCount()
+
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
 const getUser = async (userId: string) => {
     try {
         return await UserModel.findById(userId)
@@ -81,4 +91,4 @@ const deleteUser = async (userId: string) => {
     }
 }
 
-export default { getUser, getAllUsers, getUserByLogin, createUser, updateUser, deleteUser }
+export default { getUser, getAllUsers, getUserByLogin, createUser, updateUser, deleteUser, getCount }
