@@ -3,7 +3,7 @@ import { authenticateToken, isAdmin } from "../../authentication/tokenMiddlware"
 import publicController from "../../controller/publicController"
 const router = Router()
 
-router.get("/all", authenticateToken, async (request: Request, response: Response, next: any) => {
+router.get("/all", authenticateToken, async (request: Request, response: Response, next: NextFunction) => {
     try {
         const result = await publicController.getAllPublics();
         return response.status(200).json(result);
@@ -13,9 +13,9 @@ router.get("/all", authenticateToken, async (request: Request, response: Respons
     }
 })
 
-router.get("/", authenticateToken, async (request: Request, response: Response, next: any) => {
+router.get("/", authenticateToken, async (request: Request, response: Response, next: NextFunction) => {
     try {
-        const _id = request.body._id;
+        const _id: string = request.body._id;
         if (!_id) {
             return response.status(415).json({ message: "Bad request format" });
         }
@@ -28,9 +28,9 @@ router.get("/", authenticateToken, async (request: Request, response: Response, 
     }
 })
 
-router.post("/", authenticateToken, async (request: Request, response: Response, next: any) => {
+router.post("/", authenticateToken, async (request: Request, response: Response, next: NextFunction) => {
     try {
-        const title = request.body.title;
+        const title: string = request.body.title;
         const description = request.body.description;
         if (!title || !description)
             return response.status(415).json({ message: "Bad request format" });

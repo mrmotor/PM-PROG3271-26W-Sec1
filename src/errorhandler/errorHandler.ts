@@ -1,4 +1,5 @@
-const errorHandler = (error: any, request: any, response: any, next: any) => {
+import { Request, Response, NextFunction } from "express"
+const errorHandler = (error: any, request: Request, response: Response, next: NextFunction) => {
     console.error(error);
     console.log(error);
     const status = error.status || 500;

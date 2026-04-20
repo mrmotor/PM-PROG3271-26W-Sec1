@@ -6,9 +6,9 @@ const router = Router()
 
 const saltRounds: number = 10;
 
-router.get("/all", authenticateToken, isAdmin, async (request: Request, response: Response, next: any) => {
+router.get("/all", authenticateToken, isAdmin, async (request: Request, response: Response, next: NextFunction) => {
     try {
-        const result = await userController.getAllUsers();
+        const result: any = await userController.getAllUsers();
         return response.status(200).json(result);
     } catch (error) {
         console.log(error);
@@ -16,9 +16,9 @@ router.get("/all", authenticateToken, isAdmin, async (request: Request, response
     }
 })
 
-router.get("/", authenticateToken, isAdmin, async (request: Request, response: Response, next: any) => {
+router.get("/", authenticateToken, isAdmin, async (request: Request, response: Response, next: NextFunction) => {
     try {
-        const _id = request.body._id;
+        const _id: string = request.body._id;
         if (!_id) { return response.sendStatus(415).json({ message: "Bad request format" }) }
         const result = await userController.getUser(_id);
         return response.status(200).json(result);
@@ -27,11 +27,11 @@ router.get("/", authenticateToken, isAdmin, async (request: Request, response: R
         next(error);
     }
 })
-router.post("/", authenticateToken, isAdmin, async (request: Request, response: Response, next: any) => {
+router.post("/", authenticateToken, isAdmin, async (request: Request, response: Response, next: NextFunction) => {
     try {
-        const login = request.body.login;
-        const password = request.body.password;
-        const isAdmin = request.body.isAdmin;
+        const login: string = request.body.login;
+        const password: string = request.body.password;
+        const isAdmin: string = request.body.isAdmin;
         console.log(request.body);
         if (!login || !password || typeof isAdmin !== "boolean")
             return response.status(415).json({ message: "Bad request format" });
@@ -42,11 +42,11 @@ router.post("/", authenticateToken, isAdmin, async (request: Request, response: 
         next(error);
     }
 })
-router.put("/", authenticateToken, isAdmin, async (request: Request, response: Response, next: any) => {
+router.put("/", authenticateToken, isAdmin, async (request: Request, response: Response, next: NextFunction) => {
     try {
-        const _id = request.body._id;
-        const login = request.body.login;
-        let password = request.body.password;
+        const _id: string = request.body._id;
+        const login: string = request.body.login;
+        let password: string = request.body.password;
         if (!login || !password || !_id)
             return response.status(415).json({ message: "Bad request format" });
         const result = await userController.updateUser(_id, login, password);
@@ -56,9 +56,9 @@ router.put("/", authenticateToken, isAdmin, async (request: Request, response: R
         next(error);
     }
 })
-router.delete("/", authenticateToken, isAdmin, async (request: Request, response: Response, next: any) => {
+router.delete("/", authenticateToken, isAdmin, async (request: Request, response: Response, next: NextFunction) => {
     try {
-        const _id = request.body._id;
+        const _id: string = request.body._id;
         if (!_id) {
             return response.status(415).json({ message: "Bad request format" });
         }

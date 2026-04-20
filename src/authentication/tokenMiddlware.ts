@@ -1,3 +1,5 @@
+import { Request, Response, NextFunction, Router } from "express"
+
 import jwt from "jsonwebtoken"
 
 const getAccessToken = (_id: string, login: string, isAdmin: boolean) => {
@@ -20,7 +22,7 @@ const getRefreshToken = (_id: string, login: string, isAdmin: boolean) => {
     }
 }
 
-const authenticateToken = (request: any, response: any, next: any) => {
+const authenticateToken = (request: any, response: Response, next: NextFunction) => {
     try {
         const authHeader: string | undefined = request.headers["authorization"];
         const token = authHeader?.split(" ")[1];
@@ -43,7 +45,7 @@ const authenticateToken = (request: any, response: any, next: any) => {
     }
 }
 
-const isAdmin = (request: any, response: any, next: any) => {
+const isAdmin = (request: any, response: Response, next: NextFunction) => {
     // console.log(request.user);
 
     if (!request.user?.isAdmin) {

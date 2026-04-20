@@ -8,7 +8,7 @@ const router = Router();
 
 let refreshTokenDb: string[] = []
 
-router.post("/login", async (request: any, response: any, next: any) => {
+router.post("/login", async (request: any, response: Response, next: NextFunction) => {
     try {
         const user: any = await userController.getUserByLogin(request.body.login);
         console.log(user);
@@ -32,7 +32,7 @@ router.post("/login", async (request: any, response: any, next: any) => {
     }
 })
 
-router.post("/checkaccess", authenticateToken, async (request: any, response: any) => {
+router.post("/checkaccess", authenticateToken, async (request: any, response: Response) => {
     try {
         // console.log(request);
         const user: any = request.user;

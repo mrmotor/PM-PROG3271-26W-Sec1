@@ -63,7 +63,7 @@ const updatePost = async (
     try {
         let post = await postService.getPost(postId);
         if (!(post.userId === userId || isAdmin)) throw new Error("Only admins can update posts of other users.")
-        const timeDelta = new Date().getTime() - post.created.getTime();
+        const timeDelta = new Date().getTime() - new Date(post.created).getTime() || 0;
         if (timeDelta > 900000) throw new Error("You can't modify posts older 15 minutes")
         if (title.length < 5 || title.length > 128) throw new Error("Title is too short or too long");
         if (text.length > 5000) throw new Error("Text is too long");

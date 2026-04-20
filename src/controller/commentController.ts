@@ -39,8 +39,8 @@ const updateComment = async (commentId: string, text: string, userId: string) =>
     try {
         let comment = await commentService.getComment(commentId);
         // let user = await userService.getUser(userId);
-        console.log(userId);
-        console.log(comment.userId);
+        // console.log(userId);
+        // console.log(comment.userId);
         if (comment.userId.toString() !== userId) throw new Error("Only admins can update comments of other users.")
         // const timeDelta = new Date().getTime() - user.lastCommentAt.getTime();
         // if (timeDelta > 900000) throw new Error("You can't modify comments older 15 minutes")

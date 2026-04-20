@@ -1,64 +1,111 @@
-import likeController from "../likeController";
-import likeService from "../../infratructure/db/dbServices/likeService";
+import commentController from "../commentController";
+import commentService from "../../infratructure/db/dbServices/commentService";
+import userService from "../../infratructure/db/dbServices/userService";
+// getComment, getPostComments, createComment, updateComment, getCount, getCountByUser
+jest.mock("../../infratructure/db/dbServices/commentService");
+jest.mock("../../infratructure/db/dbServices/userService");
 
-jest.mock("../../infratructure/db/dbServices/likeService");
-
-describe("likeController", () => {
-    const postId = "abc1234";
-    const userId = "def5678";
-
+describe("commentController", () => {
+    const commentId: string = "69e3ae4f949bb89655bdf58a";
+    const text: string = "Just some text";
+    const postId: string = "69e3ae4f949bb89655bdf58a";
+    const userId: string = "69e3ae4f949bb89655bdf58a";
     afterEach(() => {
-        jest.clearAllMocks();
-    });
+        jest.clearAllMocks()
+    })
+    // get
+    describe("getComment", () => {
+        it("should return comment when service resolves", async () => {
+            const mockComment = { commentId, text, postId, userId };
+            (commentService.getComment as jest.Mock).mockResolvedValue(mockComment)
+            const result = await commentController.getComment(commentId);
+            expect(commentService.getComment).toHaveBeenCalledWith(commentId)
+            expect(result).toEqual(mockComment)
+        })
 
-    describe("getLike", () => {
-        it("should return like when service resolves", async () => {
-            const mockLike = { postId, userId, liked: true };
+        it("should throw error when service fais", async () => {
+            const error = new Error("DB error");
+            (commentService.getComment as jest.Mock).mockRejectedValue(error)
+            await expect(commentController.getComment(commentId)).rejects.toThrow("DB error")
+            expect(commentService.getComment).toHaveBeenCalledWith(commentId)
+        })
+    })
+    // post
+    describe("getPostComment", () => {
+        it("should return comment when service resolves", async () => {
+            const mockComment = { commentId, text, postId, userId };
+            (commentService.getPostComments as jest.Mock).mockResolvedValue(mockComment)
+            const result = await commentController.getPostComments(commentId);
+            expect(commentService.getPostComments).toHaveBeenCalledWith(commentId)
+            expect(result).toEqual(mockComment)
+        })
 
-            (likeService.getLike as jest.Mock).mockResolvedValue(mockLike);
+        it("should throw error when service fais", async () => {
+            const error = new Error("DB error");
+            (commentService.getPostComments as jest.Mock).mockRejectedValue(error)
+            await expect(commentController.getPostComments(commentId)).rejects.toThrow("DB error")
+            expect(commentService.getPostComments).toHaveBeenCalledWith(commentId)
+        })
+    })
+    // create
 
-            const result = await likeController.getLike(postId, userId);
-
-            expect(likeService.getLike).toHaveBeenCalledWith(postId, userId);
-            expect(result).toEqual(mockLike);
+    describe("createComment", () => {
+        it("should return comment when service resolves", async () => {
+            const mockComment = { commentId, text, postId, userId };
+            const mockUser = {
+                lastCommentAt: new Date(),
+                save: jest.fn().mockResolvedValue(true),
+            };
+            (userService.getUser as jest.Mock).mockResolvedValue(mockUser);
+            (commentService.createComment as jest.Mock).mockResolvedValue(mockComment);
+            const result = await commentController.createComment(postId, text, userId);
+            expect(userService.getUser).toHaveBeenCalledWith(userId);
+            expect(mockUser.save).toHaveBeenCalled();
+            expect(commentService.createComment).toHaveBeenCalledWith(postId, text, userId);
+            expect(result).toEqual(mockComment);
         });
-
         it("should throw error when service fails", async () => {
             const error = new Error("DB error");
 
-            (likeService.getLike as jest.Mock).mockRejectedValue(error);
-
+            const mockUser = {
+                lastCommentAt: new Date(),
+                save: jest.fn().mockResolvedValue(true),
+            };
+            (userService.getUser as jest.Mock).mockResolvedValue(mockUser);
+            (commentService.createComment as jest.Mock).mockRejectedValue(error);
             await expect(
-                likeController.getLike(postId, userId)
+                commentController.createComment(postId, text, userId)
             ).rejects.toThrow("DB error");
-
-            expect(likeService.getLike).toHaveBeenCalledWith(postId, userId);
+            expect(commentService.createComment).toHaveBeenCalledWith(postId, text, userId);
         });
-    });
+    })
+    // update
+    describe("updateComment", () => {
+        it("should return comment when service resolves", async () => {
+            const mockComment = { commentId, text, postId, userId };
+            (commentService.getComment as jest.Mock).mockResolvedValue({
+                commentId,
+                text,
+                postId,
+                userId,
+            });
+            (commentService.updateComment as jest.Mock).mockResolvedValue(mockComment)
+            const result = await commentController.updateComment(commentId, text, userId);
+            expect(commentService.updateComment).toHaveBeenCalledWith(commentId, text)
+            expect(result).toEqual(mockComment)
+        })
 
-
-    describe("toggleLike", () => {
-        it("should return toggled like", async () => {
-            const mockResult = { liked: false };
-
-            (likeService.toggleLike as jest.Mock).mockResolvedValue(mockResult);
-
-            const result = await likeController.toggleLike(postId, userId);
-
-            expect(likeService.toggleLike).toHaveBeenCalledWith(postId, userId);
-            expect(result).toEqual(mockResult);
-        });
-
-        it("should throw error when service fails", async () => {
-            const error = new Error("Toggle failed");
-
-            (likeService.toggleLike as jest.Mock).mockRejectedValue(error);
-
-            await expect(
-                likeController.toggleLike(postId, userId)
-            ).rejects.toThrow("Toggle failed");
-
-            expect(likeService.toggleLike).toHaveBeenCalledWith(postId, userId);
-        });
-    });
-});
+        it("should throw error when service fais", async () => {
+            const error = new Error("DB error");
+            (commentService.getComment as jest.Mock).mockResolvedValue({
+                commentId,
+                text,
+                postId,
+                userId,
+            });
+            (commentService.updateComment as jest.Mock).mockRejectedValue(error)
+            await expect(commentController.updateComment(commentId, text, userId)).rejects.toThrow("DB error")
+            expect(commentService.updateComment).toHaveBeenCalledWith(commentId, text)
+        })
+    })
+})

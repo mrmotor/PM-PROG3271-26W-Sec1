@@ -5,10 +5,10 @@ import { authenticateToken } from "../../authentication/tokenMiddlware"
 
 const router = Router()
 
-router.get("/", authenticateToken, async (request: any, response: any, next: any) => {
+router.get("/", authenticateToken, async (request: any, response: Response, next: NextFunction) => {
     try {
-        const postId = request.body.postId;
-        const userId = request.user._id;
+        const postId: string = request.body.postId;
+        const userId: string = request.user._id;
         if (!postId) {
             return response.status(415).json({ message: "Bad request format" });
         }
@@ -21,10 +21,10 @@ router.get("/", authenticateToken, async (request: any, response: any, next: any
     }
 })
 
-router.post("/", authenticateToken, async (request: any, response: any, next: any) => {
+router.post("/", authenticateToken, async (request: any, response: Response, next: NextFunction) => {
     try {
-        const postId = request.body.postId;
-        const userId = request.user._id;
+        const postId: string = request.body.postId;
+        const userId: string = request.user._id;
         if (!postId) {
             return response.status(415).json({ message: "Bad request format" });
         }

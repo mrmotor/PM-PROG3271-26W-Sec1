@@ -3,7 +3,7 @@ import { authenticateToken, isAdmin } from "../../authentication/tokenMiddlware"
 import statController from "../../controller/statController"
 const router = Router()
 
-router.get("/global", authenticateToken, isAdmin, async (request: Request, response: Response, next: any) => {
+router.get("/global", authenticateToken, isAdmin, async (request: Request, response: Response, next: NextFunction) => {
     try {
         const result = await statController.getGlobalStats();
         return response.status(200).json(result);
@@ -13,9 +13,9 @@ router.get("/global", authenticateToken, isAdmin, async (request: Request, respo
     }
 })
 
-router.get("/user", authenticateToken, isAdmin, async (request: Request, response: Response, next: any) => {
+router.get("/user", authenticateToken, isAdmin, async (request: Request, response: Response, next: NextFunction) => {
     try {
-        const _id = request.body._id;
+        const _id: string = request.body._id;
         if (!_id) {
             return response.status(415).json({ message: "Bad request format" });
         }
