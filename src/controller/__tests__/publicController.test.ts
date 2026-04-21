@@ -15,7 +15,7 @@ describe("publicController", () => {
     })
     // get
     describe("getPublic", () => {
-        it("should return post when service resolves", async () => {
+        it("should return public when service resolves", async () => {
             const mockPublic = {
                 _id, title, description,
             };
@@ -33,7 +33,7 @@ describe("publicController", () => {
         })
     })
     describe("getAllPublics", () => {
-        it("should return post when service resolves", async () => {
+        it("should return all publics when service resolves", async () => {
             const mockPublic = {
                 _id, title, description,
             };
@@ -43,7 +43,7 @@ describe("publicController", () => {
             expect(result).toEqual(mockPublic)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (publicService.getAllPublics as jest.Mock).mockRejectedValue(error)
             await expect(publicController.getAllPublics()).rejects.toThrow("DB error")
@@ -51,7 +51,7 @@ describe("publicController", () => {
         })
     })
     describe("createPublic", () => {
-        it("should return post when service resolves", async () => {
+        it("should return public when service resolves", async () => {
             const mockPublic = {
                 _id, title, description,
             };
@@ -61,7 +61,7 @@ describe("publicController", () => {
             expect(result).toEqual(mockPublic)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (publicService.createPublic as jest.Mock).mockRejectedValue(error)
             await expect(publicController.createPublic(title, description)).rejects.toThrow("DB error")

@@ -33,7 +33,7 @@ describe("postController", () => {
             expect(result).toEqual(mockPost)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (postService.getPost as jest.Mock).mockRejectedValue(error)
             await expect(postController.getPost(_id)).rejects.toThrow("DB error")
@@ -52,7 +52,7 @@ describe("postController", () => {
             expect(result).toEqual(mockPost)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (postService.getPostsByUser as jest.Mock).mockRejectedValue(error)
             await expect(postController.getPostsByUser(userId)).rejects.toThrow("DB error")
@@ -61,7 +61,7 @@ describe("postController", () => {
     })
     // byuser
     describe("getPostByUser", () => {
-        it("should return pos when service resolves", async () => {
+        it("should return post when service resolves", async () => {
             const mockPost = {
                 _id, title, text, created, userId, publicId
             };
@@ -71,7 +71,7 @@ describe("postController", () => {
             expect(result).toEqual(mockPost)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (postService.getPostsByUser as jest.Mock).mockRejectedValue(error)
             await expect(postController.getPostsByUser(userId)).rejects.toThrow("DB error")
@@ -127,7 +127,7 @@ describe("postController", () => {
             expect(result).toEqual(mockPost)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (postService.getPost as jest.Mock).mockResolvedValue({
                 _id, title, text, created, userId, publicId
@@ -149,7 +149,7 @@ describe("postController", () => {
             expect(result).toEqual(mockPost)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (postService.deletePost as jest.Mock).mockRejectedValue(error)
             await expect(postController.deletePost(_id, userId, true)).rejects.toThrow("DB error")

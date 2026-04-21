@@ -23,7 +23,7 @@ describe("commentController", () => {
             expect(result).toEqual(mockComment)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (commentService.getComment as jest.Mock).mockRejectedValue(error)
             await expect(commentController.getComment(commentId)).rejects.toThrow("DB error")
@@ -40,7 +40,7 @@ describe("commentController", () => {
             expect(result).toEqual(mockComment)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (commentService.getPostComments as jest.Mock).mockRejectedValue(error)
             await expect(commentController.getPostComments(commentId)).rejects.toThrow("DB error")
@@ -95,7 +95,7 @@ describe("commentController", () => {
             expect(result).toEqual(mockComment)
         })
 
-        it("should throw error when service fais", async () => {
+        it("should throw error when service fails", async () => {
             const error = new Error("DB error");
             (commentService.getComment as jest.Mock).mockResolvedValue({
                 commentId,
