@@ -51,19 +51,16 @@ Authentication
 
 Controller
 
-  Implements business logic
+	Implements business logic
 
 Infrastructure
 
-  Contains Mongoose models and DB services
+	Contains Mongoose models and DB services
 
 Routes
 
-  Contains API endpoints
+	Contains API endpoints
 
 API
 
-  All API endpoints require JSON body parameters
-
-get "/global"
-get "/user"
+	All API endpoints require JSON body parameters
